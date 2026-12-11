@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply to be featured · RIA Collective</title>
+<meta name="description" content="Owners of independent hotels, inns and lodges: apply to be featured in RIA Collective.">
+<meta property="og:title" content="Apply to be featured · RIA Collective">
+<meta property="og:description" content="Owners of independent hotels, inns and lodges: apply to be featured in RIA Collective.">
+<meta name="theme-color" content="#ff6a00">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav class="glass" aria-label="Main">
+  <a class="logo" href="index.html"><svg class="orb" viewBox="40 60 580 600" aria-hidden="true"><g fill="none" stroke="#ff8c00"><circle cx="400" cy="190" r="103" stroke-width="28"/><circle cx="400" cy="190" r="60" stroke-width="4"/><circle cx="343" cy="443" r="162" stroke-width="4"/><circle cx="613" cy="248" r="28" stroke-width="9"/><circle cx="91" cy="611" r="25" stroke-width="9"/><circle cx="502" cy="553" r="88" stroke-width="14"/><circle cx="502" cy="553" r="55" stroke-width="22"/><circle cx="502" cy="553" r="20" stroke-width="8"/></g><circle cx="250" cy="531" r="73" fill="#ff8c00"/><text x="360" y="455" text-anchor="middle" font-family="Mukta,sans-serif" font-weight="800" font-size="118" letter-spacing="-4" fill="#ff8c00">RIA</text></svg>RIA Collective</a>
+  <div class="links"><a href="articles/" class="hide">Articles</a><a href="columns/" class="hide">Columns</a><a href="apply.html" aria-current="page">Get featured</a><a class="pill" href="index.html#subscribe">Subscribe</a></div>
+</nav>
+<main>
+<section class="band hero" id="featured"><div class="in split">
+  <div>
+    <div class="glass page-head">
+      <span class="kick">Get featured</span>
+      <h1>Every story starts with an owner</h1>
+      <p>RIA Collective features owners of independent hotels, inns and lodges. If you have a story about building, running or saving an independent property, we want to hear it.</p>
+      <ul class="steps">
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#ffe27a,#ff7a00 60%,#c2360a)"></span><span><b>Apply.</b> Tell us about your property and what you're dealing with this year.</span></li>
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#fff3c4,#ffb800 60%,#e07a00)"></span><span><b>A 20 minute call.</b> We send the questions ahead, you talk, we do the writing.</span></li>
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#ffd2a8,#ff5a1f 60%,#a8280a)"></span><span><b>You're published.</b> Your feature goes out to the newsletter.</span></li>
+    </ul>
+    </div>
+  </div>
+  <form class="glass" id="featForm" novalidate>
+    <h3>Apply to be featured</h3>
+    <div class="row">
+      <div><label for="fName">Your name</label><input id="fName" required autocomplete="name"></div>
+      <div><label for="fRole">Your role</label><select id="fRole"><option>Owner</option><option>Founder</option><option>General manager</option><option>Family operator</option></select></div>
+    </div>
+    <div class="row">
+      <div><label for="fProp">Property name</label><input id="fProp" required></div>
+      <div><label for="fRooms">Number of rooms</label><input id="fRooms" type="number" min="1" max="500" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label for="fPhone">Phone number</label><input id="fPhone" type="tel" autocomplete="tel" required placeholder="(555) 555-0100"></div>
+      <div><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@yourhotel.com"></div>
+    </div>
+    <div class="row">
+      <div><label for="fCity">City and state</label><input id="fCity" placeholder="Asheville, NC"></div>
+      <div><label for="fIg">Instagram handle (optional)</label><input id="fIg" placeholder="@yourhotel"></div>
+    </div>
+    <label id="topicL">What topic would you like to talk about?</label>
+    <div class="chips" id="chips" role="group" aria-labelledby="topicL"><button type="button" class="chip" aria-pressed="false">The Money Column</button><button type="button" class="chip" aria-pressed="false">Off the Record</button><button type="button" class="chip" aria-pressed="false">Tech and the Future</button><button type="button" class="chip" aria-pressed="false">Running the Place</button><button type="button" class="chip" aria-pressed="false">News for Owners</button></div>
+    <label for="fPain">Tell us a little more (optional)</label>
+    <textarea id="fPain" placeholder="A story, a struggle or a win you'd like to share"></textarea>
+    <h3 style="margin-top:22px;font-size:19px">Know another owner we should feature? (optional)</h3>
+    <div class="row">
+      <div><label for="rName">Their name</label><input id="rName"></div>
+      <div><label for="rPhone">Their phone</label><input id="rPhone" type="tel"></div>
+    </div>
+    <label for="rEmail">Their email</label><input id="rEmail" type="email">
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input tabindex="-1" autocomplete="off"></label></div>
+    <div style="margin-top:16px"><button class="pill" type="submit">Send application</button></div>
+    <div class="ok" id="featOk" role="status"></div><div class="err" role="alert"></div>
+  </form>
+</div></section>
+</main>
+<section class="band cta" id="talk"><div class="in">
+  <div>
+    <h2>Published by Erina Infrastructure</h2>
+    <p>RIA Collective is run by Erina Infrastructure. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
+  </div>
+  <a class="pill" href="https://marimail243az-glitch.github.io/erina-infra-hospitality/#book">Book a free call</a>
+</div></section>
+
+<footer class="band"><div class="in glass">
+  <span><b>RIA Collective</b> · Stories from America's independent hotels</span>
+  <span><a href="articles/">Articles</a> · <a href="columns/">Columns</a> · <a href="apply.html">Get featured</a> · <a href="refer.html">Recommend an owner</a></span>
+  <span>Published by <a href="https://marimail243az-glitch.github.io/erina-infra-hospitality/">Erina Infrastructure</a> · © 2026</span>
+</div></footer>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/forms.js"></script>
+<script src="assets/bg.js"></script>
+</body>
+</html>
