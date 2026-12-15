@@ -26,8 +26,6 @@ Look at how this year's growth happened. Hotel software company Mews tracked 1,7
 
 So guests paid more, and fewer of them came. That works for a while. It works less well when the forecast says the next increase will be smaller than inflation.
 
-![White bars rising under a red arrow on an orange background](cover-story-images/rates-chart.jpg)
-
 ## Why 2027 is different: costs don't slow down
 
 While rate growth is slowing, costs aren't. In the American Hotel & Lodging Association's 2026 survey of 246 hoteliers, **71%** named supplies as a financial pressure, **65%** labor, **50%** utilities and **43%** insurance. More than half said their properties were understaffed ([AHLA survey, via Hospitality Net](https://www.hospitalitynet.org/news/4131461/ahla-survey-rising-costs-staffing-challenges-persist-for-hotels-as-travel-demand-expected-to-hold-steady)). HVS points out that pay in accommodation and food service rose **26.5%** from 2020 to 2024, faster than consumer prices ([HVS](https://www.hvs.com/article/10345/hotel-profitability-in-transition-cost-pressures-and/)).
@@ -56,6 +54,8 @@ It's one of the most common situations in small hospitality and one of the least
 Consider booking sites alone. Commissions typically run **15% to 25%** of the room rate. On a $150 night, a 20% commission is **$30**, against roughly **$3 to $7** for a direct booking ([Hotel Online](https://www.hotel-online.com/news/what-otas-actually-cost-in-2026)). Booking.com's commission alone starts at 15% ([Hospitality Net](https://www.hospitalitynet.org/opinion/4135479/hotel-rates-carried-2026-the-forecast-says-they-wont-carry-2027)). Back at our 30-room inn, moving just 10% of nights from booking sites to direct bookings (assuming an 18% commission and about 4% for a direct booking) would save about **$18,000** a year. That's 17 times the $1,025 the inn lost to the 2027 squeeze.
 
 The owners who come through 2027 in good shape won't be the ones with the boldest price increase. They'll be the ones who can see where every dollar goes.
+
+![White bars rising under a red arrow on an orange background](cover-story-images/rates-chart.jpg)
 
 **Questions every owner should be able to answer before January:**
 
