@@ -148,6 +148,13 @@ for s in STORIES:
     s.setdefault("sample", True)
     if "body_file" in s:
         s["body"] = (ROOT / s["body_file"]).read_text(encoding="utf-8")
+    # Sample stories stay locked ("Coming soon") until real interviews replace them.
+    s["locked"] = s["sample"]
+for c in COLUMNS:
+    c["locked"] = not any(x["c"] == c["k"] and not x["locked"] for x in STORIES)
+
+LOCK = ('<svg class="lockic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Zm3 4a1.5 1.5 0 0 1 .75 2.8V18h-1.5v-1.2A1.5 1.5 0 0 1 12 14Z"/></svg>')
+SOON = f'<span class="soon">{LOCK}Coming soon</span>'
 
 # ---------- shared pieces ----------
 
@@ -164,7 +171,7 @@ def page(r, title, desc, body, current=""):
         cur = ' aria-current="page"' if key == current else ""
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{r}{href}"{c}{cur}>{label}</a>'
-    nav = (link("articles/", "Columns", "columns")
+    nav = (link("index.html", "Home", "home") + link("articles/", "Columns", "columns")
            + link("apply.html", "Get featured", "apply") + f'<a class="pill" href="{r}index.html#subscribe">Subscribe</a>')
     full_title = "RIA Collective" if title == "RIA Collective" else f"{title} · RIA Collective"
     return f"""<!DOCTYPE html>
@@ -226,7 +233,9 @@ def card(r, s, i):
     href = f'{r}articles/{s["slug"]}.html'
     pic = (f'<div class="ph"><img src="{r}assets/img/{s["img"]}" alt="" loading="lazy"></div>' if s.get("img")
            else art(s["c"], i % 6))
-    return (f'<div class="glass card"><a href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd">'
+    if s["locked"]:
+        pic = pic[:-6] + f'<div class="lockover">{SOON}</div></div>'
+    return (f'<div class="glass card{" locked" if s["locked"] else ""}"><a href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd">'
             f'<a class="kick" style="text-decoration:none;align-self:flex-start" href="{r}columns/{col["k"]}.html">{escape(col["n"])}</a>'
             f'<a class="go" href="{href}"><h3>{escape(s["t"])}</h3></a><p>{escape(s["p"])}</p>'
             f'<div class="meta">{s["m"]} read</div></div></div>')
@@ -234,8 +243,12 @@ def card(r, s, i):
 
 def col_tiles(r):
     return "".join(
-        f'<a class="glass col" href="{r}columns/{c["k"]}.html">{gem(c["g"])}<b>{escape(c["n"])}</b><span>{escape(c["d"])}</span></a>'
+        f'<a class="glass col{" locked" if c["locked"] else ""}" href="{r}columns/{c["k"]}.html">{gem(c["g"])}'
+        f'<b>{escape(c["n"])}</b><span>{escape(c["d"])}</span>{SOON if c["locked"] else ""}</a>'
         for c in COLUMNS)
+
+def col_chip(href, c):
+    return f'<a class="chip" href="{href}">{LOCK if c["locked"] else ""}{escape(c["n"])}</a>'
 
 
 def book_box():
@@ -331,9 +344,31 @@ def home():
                 "The magazine for independent hotel owners, written from the voices of independent hotel owners.", body)
 
 
+def coming_soon(r, kick_html, title, what, back_href, back_label, gem_g=None):
+    """Page shown for a locked column or article."""
+    g = gem(gem_g, 56) if gem_g else ""
+    return f"""<main>
+<section class="band hero"><div class="in">
+  <div class="glass page-head soonpage">
+    <a class="back" href="{back_href}">← {back_label}</a><br>
+    {g}{kick_html}
+    <h1>{escape(title)}</h1>
+    <p class="soonbig">{LOCK}Coming soon</p>
+    <p>{what} We're interviewing independent hotel and lodge owners for it now.</p>
+    <p style="margin-top:12px"><b>Want to be featured in this upcoming {"article" if "story" in what else "column"}?</b> Apply and tell us your story.</p>
+    <div class="colnav"><a class="pill" href="{r}apply.html">Apply to be featured</a><a class="pill ghost" href="{r}articles/{STORIES[0]["slug"]}.html">Read the cover story</a></div>
+  </div>
+</div></section>
+</main>"""
+
+
 def article(s):
     r = "../"
     col = COL[s["c"]]
+    if s["locked"]:
+        kick = f'<a class="kick" style="text-decoration:none" href="{r}columns/{col["k"]}.html">{escape(col["n"])}</a>'
+        body = coming_soon(r, kick, s["t"], "This story is still being written.", f"{r}articles/", "All columns")
+        return page(r, f'{s["t"]} (coming soon)', s["p"], body, "columns")
     book = f"""<div class="box">
       <h3>Built around your property</h3>
       <p>RIA Collective is published by Erina Infrastructure. No two hotels run the same way, so we build a custom system around how yours works and run it in the background. The first call is free.</p>
@@ -367,7 +402,7 @@ def article(s):
 
 def articles_index():
     r = "../"
-    links = "".join(f'<a class="chip" href="{r}columns/{c["k"]}.html">{escape(c["n"])}</a>' for c in COLUMNS)
+    links = "".join(col_chip(f'{r}columns/{c["k"]}.html', c) for c in COLUMNS)
     body = f"""<main>
 <section class="band hero"><div class="in">
   <div class="glass page-head">
@@ -396,10 +431,14 @@ def columns_index():
 
 def column_page(c):
     r = "../"
+    if c["locked"]:
+        body = coming_soon(r, "", c["n"], f'{escape(c["d"])}. The first stories in this column are still being written.',
+                           f"{r}articles/", "All columns", c["g"])
+        return page(r, f'{c["n"]} (coming soon)', f'{c["n"]}: {c["d"]}.', body, "columns")
     items = [s for s in STORIES if s["c"] == c["k"]]
     grid = ("".join(card(r, s, i) for i, s in enumerate(items)) if items else
             '<div class="glass empty"><p style="margin:0">The first stories for this column are being written now.</p></div>')
-    others = "".join(f'<a class="chip" href="{x["k"]}.html">{escape(x["n"])}</a>' for x in COLUMNS if x["k"] != c["k"])
+    others = "".join(col_chip(f'{x["k"]}.html', x) for x in COLUMNS if x["k"] != c["k"])
     body = f"""<main>
 <section class="band hero"><div class="in">
   <div class="glass page-head">
