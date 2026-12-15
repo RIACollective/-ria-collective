@@ -159,7 +159,7 @@ def page(r, title, desc, body, current=""):
            + link("apply.html", "Get featured", "apply") + f'<a class="pill" href="{r}index.html#subscribe">Subscribe</a>')
     full_title = "RIA Collective" if title == "RIA Collective" else f"{title} · RIA Collective"
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
