@@ -1,6 +1,6 @@
 # RIA Collective
 
-The magazine for independent hotel owners, published by Erina Infrastructure. Static site served by GitHub Pages.
+The magazine for independent hotel owners, published by Ria Collective Structured. Static site served by GitHub Pages.
 
 - `build.py` generates every page. Edit stories and columns there, then run `python3 build.py`.
 - `assets/style.css` (look), `assets/bg.js` (animated background), `assets/forms.js` (forms).

@@ -92,7 +92,7 @@ Ria Collective Structured builds a custom system around each property: its story
 
 No two properties are the same, so we don't sell a package. We start with a conversation, and every new system begins with a full Business Audit of your property. If any part of this story felt uncomfortably familiar, the 1.6% year is the right time to fix it, before the budget is set and the first slow month arrives.
 
-**[Book a free discovery call with Ria Collective Structured](https://marimail243az-glitch.github.io/erina-infra-hospitality/#book)**
+**[Book a free discovery call with Ria Collective Structured](../book.html#book)**
 
 ## Next issue: AI is coming for the booking. Owners aren't sure how they feel about it.
 

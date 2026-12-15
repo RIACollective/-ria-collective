@@ -14,7 +14,7 @@ SITE = "https://riacollective.github.io/-ria-collective/"
 # Every "Book a free call" goes to the Ria Collective Structured booking page (book.html) on this site.
 BOOK = SITE + "book.html#book"
 CALENDLY_URL = "https://calendly.com/marimail243az/discovery-call"
-ERINA = "https://marimail243az-glitch.github.io/erina-infra-hospitality/"
+STRUCTURED = SITE + "book.html"
 # beehiiv inline subscribe form id (Subscribers > Subscribe forms > embed code). Empty = use the sheet form.
 BEEHIIV_FORM = "bf525f14-b4f0-4bf9-bf93-083316deb15d"
 
@@ -170,8 +170,8 @@ def gem(g, size=None):
 
 CTA_BAND = """<section class="band cta" id="talk"><div class="in">
   <div>
-    <h2>Published by Erina Infrastructure</h2>
-    <p>RIA Collective is run by Erina Infrastructure. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
+    <h2>Published by Ria Collective Structured</h2>
+    <p>RIA Collective is run by Ria Collective Structured. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
   </div>
   <a class="pill" href=""""+BOOK+"""">Book a free call</a>
 </div></section>"""
@@ -215,7 +215,7 @@ def page(r, title, desc, body, current="", cta=True):
 <footer class="band"><div class="in glass">
   <span><b>RIA Collective</b> · Stories from America's independent hotels</span>
   <span><a href="{r}articles/">Columns</a> · <a href="{r}apply.html">Get featured</a> · <a href="{r}refer.html">Recommend an owner</a> · <a href="{r}privacy.html">Privacy policy</a></span>
-  <span>Published by <a href="{ERINA}">Erina Infrastructure</a> · © 2026</span>
+  <span>Published by <a href="{STRUCTURED}">Ria Collective Structured</a> · © 2026</span>
 </div></footer>
 </div>
 <script src="{r}assets/config.js"></script>
@@ -258,7 +258,7 @@ def col_chip(href, c):
 
 
 def book_box():
-    return f"""<div class="glass box" style="margin-top:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><p style="margin:0;max-width:62ch"><b>Every property runs differently.</b> Erina Infrastructure, publisher of RIA Collective, builds a custom system around your property's story, guests and daily operations, then runs it quietly in the background.</p><a class="pill" href="{BOOK}">Book a free call</a></div>"""
+    return f"""<div class="glass box" style="margin-top:22px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap"><p style="margin:0;max-width:62ch"><b>Every property runs differently.</b> Ria Collective Structured, publisher of RIA Collective, builds a custom system around your property's story, guests and daily operations, then runs it quietly in the background.</p><a class="pill" href="{BOOK}">Book a free call</a></div>"""
 
 
 def subscribe_section():
@@ -377,7 +377,7 @@ def article(s):
         return page(r, f'{s["t"]} (coming soon)', s["p"], body, "columns")
     book = f"""<div class="box">
       <h3>Built around your property</h3>
-      <p>RIA Collective is published by Erina Infrastructure. No two hotels run the same way, so we build a custom system around how yours works and run it in the background. The first call is free.</p>
+      <p>RIA Collective is published by Ria Collective Structured. No two hotels run the same way, so we build a custom system around how yours works and run it in the background. The first call is free.</p>
       <a class="pill" href="{BOOK}">Book a free call</a>
     </div>"""
     refer = f"""<div class="box">
@@ -635,13 +635,13 @@ def privacy_page():
   <div class="band"><article class="glass">
     <span class="kick">Last updated December 2026</span>
     <h1>Privacy policy</h1>
-    <p class="dek">RIA Collective is published by Erina Infrastructure. This page explains what we collect on this site and what we do with it.</p>
+    <p class="dek">RIA Collective is published by Ria Collective Structured. This page explains what we collect on this site and what we do with it.</p>
     <h2>What we collect</h2>
     <p><b>Newsletter signups.</b> When you join the newsletter we collect your name and email address. Our newsletter is sent through beehiiv, which stores your details so we can email you new issues.</p>
     <p><b>Applications and recommendations.</b> When you apply to be featured or recommend an owner, we collect what you type into the form: names, property details, phone numbers, email addresses, location, Instagram handle and anything you write to us. These are stored in a private Google Sheet that only our team can see.</p>
     <p><b>Basic technical data.</b> Like most websites, our hosting provider (GitHub Pages), our font provider (Google Fonts) and beehiiv may log standard technical information such as your IP address and browser type when the page loads.</p>
     <h2>How we use it</h2>
-    <p>We use your information to send the newsletter you asked for, to contact you about being featured, and to reach out to owners who were recommended to us. If you applied or were recommended, we may also tell you about Erina Infrastructure's services. We do not sell or rent your information to anyone.</p>
+    <p>We use your information to send the newsletter you asked for, to contact you about being featured, and to reach out to owners who were recommended to us. If you applied or were recommended, we may also tell you about Ria Collective Structured's services. We do not sell or rent your information to anyone.</p>
     <h2>Your choices</h2>
     <p>Every newsletter email has an unsubscribe link. To see, correct or delete the information we hold about you, reply to any RIA Collective email and we will take care of it.</p>
     <h2>Changes</h2>
