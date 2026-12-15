@@ -43,7 +43,13 @@ COL = {c["k"]: c for c in COLUMNS}
 # Each story becomes articles/<slug>.html. Sample stories for layout: replace with real interviews.
 # The body is HTML. Put [[BOOK]] where the "Book a free call" box goes and [[REFER]] for the referral box.
 STORIES = [
-    dict(slug="raising-rates", c="money", t="Raising rates without losing guests", m="8 min", cover=True,
+    dict(slug="price-increase-2027", c="money", t="Your Next Price Increase Could Kill You in 2027", m="9 min",
+         cover=True, sample=False, byline="from RIA", img="cover-canopy-bed.jpg",
+         img_alt="A canopy bed glowing in warm sunset light",
+         p="The price increases that saved 2026 won't save 2027. What the 1.6% forecast means for independent hotels.",
+         dek="The forecast for next year says the price increases that saved 2026 won't save 2027. Here's what that means for independent hotels, and the question almost no owner can answer.",
+         body_file="content/price-increase-2027.html"),
+    dict(slug="raising-rates", c="money", t="Raising rates without losing guests", m="8 min",
          p="Three owners on the increases that scared them and the numbers a year later.",
          dek="Most small hotels underprice out of fear. The owners who stopped share how they did it, and what happened next.",
          body="""
@@ -139,6 +145,9 @@ STORIES = [
 ]
 for s in STORIES:
     s.setdefault("cover", False)
+    s.setdefault("sample", True)
+    if "body_file" in s:
+        s["body"] = (ROOT / s["body_file"]).read_text(encoding="utf-8")
 
 # ---------- shared pieces ----------
 
@@ -215,7 +224,9 @@ def art(c, i):
 def card(r, s, i):
     col = COL[s["c"]]
     href = f'{r}articles/{s["slug"]}.html'
-    return (f'<div class="glass card"><a href="{href}" tabindex="-1" aria-hidden="true">{art(s["c"], i % 6)}</a><div class="bd">'
+    pic = (f'<div class="ph"><img src="{r}assets/img/{s["img"]}" alt="" loading="lazy"></div>' if s.get("img")
+           else art(s["c"], i % 6))
+    return (f'<div class="glass card"><a href="{href}" tabindex="-1" aria-hidden="true">{pic}</a><div class="bd">'
             f'<a class="kick" style="text-decoration:none;align-self:flex-start" href="{r}columns/{col["k"]}.html">{escape(col["n"])}</a>'
             f'<a class="go" href="{href}"><h3>{escape(s["t"])}</h3></a><p>{escape(s["p"])}</p>'
             f'<div class="meta">{s["m"]} read</div></div></div>')
@@ -267,6 +278,7 @@ def home():
     r = ""
     cover = next(s for s in STORIES if s["cover"])
     latest = STORIES[:6]
+    cover_pic = (f'<img src="assets/img/{cover["img"]}" alt="">' if cover.get("img") else "")
     body = f"""<main>
 <section class="band hero" id="top"><div class="in">
   <div class="mast">
@@ -278,7 +290,7 @@ def home():
   </div>
 
   <div class="glass feat">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="b1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a00" stop-opacity=".15"/></radialGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-20 300 C 140 180, 300 380, 620 210" stroke="url(#rb)" stroke-width="34" fill="none" opacity=".55"/><path d="M-20 330 C 160 230, 320 420, 620 250" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g transform="translate(300 190)"><circle r="120" fill="url(#b1)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="-10" cy="-62" rx="78" ry="38" fill="#fff" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><circle cx="-34" cy="0" r="30"/><path d="M-4 0 H 72 M 46 0 V 26 M 66 0 V 20"/></g></g><circle cx="110" cy="110" r="26" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="500" cy="300" r="40" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="520" cy="90" r="14" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/></svg></div>
+    <div class="art" aria-hidden="true">{cover_pic}<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="b1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a00" stop-opacity=".15"/></radialGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-20 300 C 140 180, 300 380, 620 210" stroke="url(#rb)" stroke-width="34" fill="none" opacity=".55"/><path d="M-20 330 C 160 230, 320 420, 620 250" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g transform="translate(300 190)"><circle r="120" fill="url(#b1)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="-10" cy="-62" rx="78" ry="38" fill="#fff" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><circle cx="-34" cy="0" r="30"/><path d="M-4 0 H 72 M 46 0 V 26 M 66 0 V 20"/></g></g><circle cx="110" cy="110" r="26" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="500" cy="300" r="40" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="520" cy="90" r="14" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/></svg></div>
     <div class="txt">
       <span class="kick">{escape(COL[cover["c"]]["n"])}</span>
       <h2>{escape(cover["t"])}</h2>
@@ -335,7 +347,8 @@ def article(s):
     content = s["body"].replace("[[BOOK]]", book).replace("[[REFER]]", refer)
     related = [x for x in STORIES if x["slug"] != s["slug"] and x["c"] == s["c"]]
     related += [x for x in STORIES if x["slug"] != s["slug"] and x not in related]
-    meta = ("Cover story · " if s["cover"] else "") + f'{s["m"]} read · Sample article for layout'
+    meta = " · ".join(x for x in [("Cover story" if s["cover"] else ""), s.get("byline", ""), f'{s["m"]} read',
+                                   ("Sample article for layout" if s["sample"] else "")] if x)
     body = f"""<main>
   <div class="band"><article class="glass">
     <a class="back" href="{r}articles/">← All columns</a><br>
