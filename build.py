@@ -16,27 +16,27 @@ ERINA = "https://marimail243az-glitch.github.io/erina-infra-hospitality/"
 BEEHIIV_FORM = "bf525f14-b4f0-4bf9-bf93-083316deb15d"
 
 LOGO = (
-    '<svg class="orb" viewBox="40 60 580 600" aria-hidden="true"><g fill="none" stroke="#cc5500">'
+    '<svg class="orb" viewBox="40 60 580 600" aria-hidden="true"><g fill="none" stroke="#ff8c00">'
     '<circle cx="400" cy="190" r="103" stroke-width="28"/><circle cx="400" cy="190" r="60" stroke-width="4"/>'
     '<circle cx="343" cy="443" r="162" stroke-width="4"/><circle cx="613" cy="248" r="28" stroke-width="9"/>'
     '<circle cx="91" cy="611" r="25" stroke-width="9"/><circle cx="502" cy="553" r="88" stroke-width="14"/>'
     '<circle cx="502" cy="553" r="55" stroke-width="22"/><circle cx="502" cy="553" r="20" stroke-width="8"/></g>'
-    '<circle cx="250" cy="531" r="73" fill="#cc5500"/><text x="360" y="455" text-anchor="middle" '
-    'font-family="Mukta,sans-serif" font-weight="800" font-size="118" letter-spacing="-4" fill="#cc5500">RIA</text></svg>'
+    '<circle cx="250" cy="531" r="73" fill="#ff8c00"/><text x="360" y="455" text-anchor="middle" '
+    'font-family="Mukta,sans-serif" font-weight="800" font-size="118" letter-spacing="-4" fill="#ff8c00">RIA</text></svg>'
 )
 
 COLUMNS = [
     dict(k="money", n="The Money Column", d="Pricing, profit and the real numbers",
-         g="#f2d4be,#d1661a 60%,#550000"),
+         g="#ffe27a,#ff7a00 60%,#c2360a"),
     dict(k="record", n="Off the Record", d="What owners can't say anywhere else",
-         g="#eec5a8,#c04c00 60%,#480000"),
+         g="#ffd2a8,#ff5a1f 60%,#a8280a"),
     dict(k="tech", n="Tech and the Future",
          d="How new technology is reshaping the way guests find, book and experience independent stays",
-         g="#f9ece2,#e3a374 60%,#c85200"),
+         g="#fff3c4,#ffb800 60%,#e07a00"),
     dict(k="run", n="Running the Place", d="Staff, renovations, rules and repairs",
-         g="#f6e0d0,#da8447 60%,#741600"),
+         g="#ffe9b8,#ff9a1f 60%,#d0500a"),
     dict(k="news", n="News for Owners", d="Headlines through an owner's eyes",
-         g="#fff,#e8b18a 55%,#cc5500"),
+         g="#fff,#ffc44d 55%,#ff6a00"),
 ]
 COL = {c["k"]: c for c in COLUMNS}
 
@@ -167,7 +167,7 @@ def page(r, title, desc, body, current=""):
 <meta name="description" content="{escape(desc)}">
 <meta property="og:title" content="{escape(full_title)}">
 <meta property="og:description" content="{escape(desc)}">
-<meta name="theme-color" content="#cc5500">
+<meta name="theme-color" content="#ff6a00">
 <link rel="icon" href="{r}assets/logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,9 +256,9 @@ def chips():
 
 
 STEPS = """<ul class="steps">
-      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#f2d4be,#d1661a 60%,#550000)"></span><span><b>Apply.</b> Tell us about your property and what you're dealing with this year.</span></li>
-      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#f9ece2,#e3a374 60%,#c85200)"></span><span><b>A 20 minute call.</b> We send the questions ahead, you talk, we do the writing.</span></li>
-      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#eec5a8,#c04c00 60%,#480000)"></span><span><b>You're published.</b> Your feature goes out to the newsletter.</span></li>
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#ffe27a,#ff7a00 60%,#c2360a)"></span><span><b>Apply.</b> Tell us about your property and what you're dealing with this year.</span></li>
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#fff3c4,#ffb800 60%,#e07a00)"></span><span><b>A 20 minute call.</b> We send the questions ahead, you talk, we do the writing.</span></li>
+      <li><span class="gem" style="background:radial-gradient(circle at 40% 35%,#ffd2a8,#ff5a1f 60%,#a8280a)"></span><span><b>You're published.</b> Your feature goes out to the newsletter.</span></li>
     </ul>"""
 
 # ---------- pages ----------
@@ -278,7 +278,7 @@ def home():
   </div>
 
   <div class="glass feat">
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="b1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#f4dcca" stop-opacity=".55"/><stop offset="1" stop-color="#d1661a" stop-opacity=".15"/></radialGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-20 300 C 140 180, 300 380, 620 210" stroke="url(#rb)" stroke-width="34" fill="none" opacity=".55"/><path d="M-20 330 C 160 230, 320 420, 620 250" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g transform="translate(300 190)"><circle r="120" fill="url(#b1)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="-10" cy="-62" rx="78" ry="38" fill="#fff" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><circle cx="-34" cy="0" r="30"/><path d="M-4 0 H 72 M 46 0 V 26 M 66 0 V 20"/></g></g><circle cx="110" cy="110" r="26" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="500" cy="300" r="40" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="520" cy="90" r="14" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/></svg></div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="b1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".35" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a00" stop-opacity=".15"/></radialGradient><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M-20 300 C 140 180, 300 380, 620 210" stroke="url(#rb)" stroke-width="34" fill="none" opacity=".55"/><path d="M-20 330 C 160 230, 320 420, 620 250" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/><g transform="translate(300 190)"><circle r="120" fill="url(#b1)" stroke="#fff" stroke-opacity=".8" stroke-width="2"/><ellipse cx="-10" cy="-62" rx="78" ry="38" fill="#fff" opacity=".55"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"><circle cx="-34" cy="0" r="30"/><path d="M-4 0 H 72 M 46 0 V 26 M 66 0 V 20"/></g></g><circle cx="110" cy="110" r="26" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="500" cy="300" r="40" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/><circle cx="520" cy="90" r="14" fill="url(#b1)" stroke="#fff" stroke-opacity=".7"/></svg></div>
     <div class="txt">
       <span class="kick">{escape(COL[cover["c"]]["n"])}</span>
       <h2>{escape(cover["t"])}</h2>
