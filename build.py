@@ -10,7 +10,10 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-BOOK = "https://marimail243az-glitch.github.io/erina-infra-hospitality/#book"
+SITE = "https://riacollective.github.io/-ria-collective/"
+# Every "Book a free call" goes to the Ria Collective Structured booking page (book.html) on this site.
+BOOK = SITE + "book.html#book"
+CALENDLY_URL = "https://calendly.com/marimail243az/discovery-call"
 ERINA = "https://marimail243az-glitch.github.io/erina-infra-hospitality/"
 # beehiiv inline subscribe form id (Subscribers > Subscribe forms > embed code). Empty = use the sheet form.
 BEEHIIV_FORM = "bf525f14-b4f0-4bf9-bf93-083316deb15d"
@@ -165,7 +168,16 @@ def gem(g, size=None):
     return f'<span class="gem" style="{st}"></span>'
 
 
-def page(r, title, desc, body, current=""):
+CTA_BAND = """<section class="band cta" id="talk"><div class="in">
+  <div>
+    <h2>Published by Erina Infrastructure</h2>
+    <p>RIA Collective is run by Erina Infrastructure. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
+  </div>
+  <a class="pill" href=""""+BOOK+"""">Book a free call</a>
+</div></section>"""
+
+
+def page(r, title, desc, body, current="", cta=True):
     """r is the relative path back to the site root ('' or '../')."""
     def link(href, label, key, cls=""):
         cur = ' aria-current="page"' if key == current else ""
@@ -198,13 +210,7 @@ def page(r, title, desc, body, current=""):
   <div class="links">{nav}</div>
 </nav>
 {body}
-<section class="band cta" id="talk"><div class="in">
-  <div>
-    <h2>Published by Erina Infrastructure</h2>
-    <p>RIA Collective is run by Erina Infrastructure. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
-  </div>
-  <a class="pill" href="{BOOK}">Book a free call</a>
-</div></section>
+{CTA_BAND if cta else ""}
 
 <footer class="band"><div class="in glass">
   <span><b>RIA Collective</b> · Stories from America's independent hotels</span>
@@ -548,6 +554,81 @@ def refer_page():
     return page(r, "Recommend an owner", "Recommend an independent hotel owner to be featured in RIA Collective.", body, "refer")
 
 
+def book_page():
+    r = ""
+    tiles = "".join(f'<div class="tile"><b>{a}</b><span>{b}</span></div>' for a, b in [
+        ("Property", "Your story and the stay you promise"), ("Team", "Front desk, housekeeping, upkeep"),
+        ("Bookings", "Direct, booking sites, cancellations"), ("Money", "Rates, occupancy, cash, costs")])
+    trio = "".join(f'<div><b>{a}</b><span>{b}</span></div>' for a, b in [
+        ("Listen", "you talk first"), ("Find", "the biggest leak"), ("Plan", "a clear next step")])
+    fit = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in [
+        ("Commission-heavy bookings.", "Booking sites take a cut of nights you could have booked direct."),
+        ("Empty nights and soft seasons.", "Midweek gaps and slow months nobody plans for until they arrive."),
+        ("Owner bottlenecks.", "Check-ins, refunds, repairs and answers all wait on you."),
+        ("Guest messages everywhere.", "Questions arriving by phone, email, text and three booking sites at once."),
+        ("Housekeeping and maintenance chaos.", "Turnovers, repairs and supplies tracked on paper or in someone's head."),
+        ("Rates set by gut feel.", "Prices that don't move with demand, local events or the season."),
+        ("Repetitive admin that could run itself.", "Confirmations, pre-arrival messages, review requests and reports done by hand.")])
+    bring = "".join(f"<li>{x}</li>" for x in [
+        "Your property type and roughly how many rooms or units",
+        "Roughly what you brought in last year, and your busy and slow months",
+        "Where bookings come from and the tools you use",
+        "The one problem you'd fix first if you could"])
+    body = f"""<main>
+<section class="band hero"><div class="in split bookhero">
+  <div class="glass page-head">
+    <span class="kick">Ria Collective Structured · for RIA Collective readers</span>
+    <h1>The custom-built system behind your property.</h1>
+    <p>If a story in <a href="{r}index.html">RIA Collective</a> sounded like your week, this is where we talk about yours.</p>
+    <p style="margin-top:12px">Ria Collective Structured, the publisher of RIA Collective, builds one system around your property: its story, the experience it promises every guest, and the way you and your team run it day to day. Then it works quietly in the background, filling empty nights, keeping bookings, guest messages, housekeeping and upkeep in order, and showing you exactly where your money goes.</p>
+    <div class="colnav"><a class="pill" href="#book">Pick a time for a free call</a><a class="pill ghost" href="#call">What happens on the call</a></div>
+    <p class="note">For small lodges, cabin resorts, boutique hotels, family inns and other independent stays.</p>
+  </div>
+  <aside class="glass callcard">
+    <div class="cc-head"><h3>Discovery call</h3><span class="kick">Free · founder to founder</span></div>
+    <div class="tiles">{tiles}</div>
+    <a class="pill" style="width:100%" href="#book">Book my call</a>
+    <div class="trio">{trio}</div>
+  </aside>
+</div></section>
+
+<section class="band" id="call"><div class="in glass panel">
+  <span class="kick">The call</span>
+  <h2>What happens on the call</h2>
+  <ol class="bsteps">
+    <li><span class="num">01</span><h3>You talk, I listen</h3>
+      <p>Every call is led by me, the founder of Ria Collective Structured and the publisher of <a href="{r}index.html">RIA Collective</a>. Not a sales rep, and not a script.</p>
+      <p>I only do founder-to-founder calls because I know what building something from nothing takes. You carry the vision, the guests, the staff and the upkeep, often all on the same night, and make big calls on numbers you're not sure you trust. Another founder hears that without needing it explained.</p>
+      <p>So you lead. Tell me the story behind your property, the stay it promises, how you and your team work, and what keeps getting in the way. I listen first and I don't pitch.</p></li>
+    <li><span class="num">02</span><h3>We find the leak</h3>
+      <p>My team and I look at where time and money are being wasted, then trace each problem to its root cause instead of patching symptoms. Empty midweek nights, commission-heavy bookings, slow guest replies and an owner buried in admin are usually signs of something underneath: a missing process, numbers nobody connects, or work that should already run itself. If you've read our <a href="{r}articles/{STORIES[0]["slug"]}.html">cover story</a>, this is where we answer its big question for your property.</p></li>
+    <li><span class="num">03</span><h3>Where clarity becomes momentum</h3>
+      <p>If you want to move forward, a full proposal lands in your inbox, laying out the system we'd build for your property. When you're ready, my team and I begin with a complete Business Audit, included in your initial price. Then we build the system around your property.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="in glass panel split">
+  <div><span class="kick">Who it's for</span><h2>Good fit if you're facing…</h2><ul class="bchecks">{fit}</ul></div>
+  <div><span class="kick">Before the call</span><h2>Come ready with</h2><ul class="bchecks">{bring}</ul></div>
+</div></section>
+
+<section class="band" id="book"><div class="in glass panel">
+  <span class="kick">Book</span>
+  <h2>Pick a time</h2>
+  <p class="note" style="margin:8px 0 16px">Times show in your own time zone.</p>
+  <div id="calendly" class="cal"></div>
+  <noscript><p>Turn on JavaScript to see open times, or <a href="{CALENDLY_URL}">book on Calendly</a>.</p></noscript>
+</div></section>
+<script>
+(()=>{{const box=document.getElementById('calendly');
+const q=new URLSearchParams({{hide_gdpr_banner:'1',hide_landing_page_details:'1',background_color:'fffaf3',text_color:'2a1405',primary_color:'ff6a00'}});
+box.className='cal calendly-inline-widget';box.dataset.url='{CALENDLY_URL}?'+q;
+const s=document.createElement('script');s.src='https://assets.calendly.com/assets/external/widget.js';s.async=true;document.body.appendChild(s);}})();
+</script>
+</main>"""
+    return page(r, "Book a free call", "Book a free founder-to-founder discovery call with Ria Collective Structured, publisher of RIA Collective.", body, "book", cta=False)
+
+
 def privacy_page():
     r = ""
     body = f"""<main>
@@ -594,6 +675,7 @@ if __name__ == "__main__":
     write("refer.html", refer_page())
     write("404.html", not_found())
     write("privacy.html", privacy_page())
+    write("book.html", book_page())
     write("articles/index.html", articles_index())
     write("columns/index.html", columns_index())
     for s in STORIES:
