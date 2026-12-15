@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 BOOK = "https://marimail243az-glitch.github.io/erina-infra-hospitality/#book"
 ERINA = "https://marimail243az-glitch.github.io/erina-infra-hospitality/"
+# beehiiv inline subscribe form id (Subscribers > Subscribe forms > embed code). Empty = use the sheet form.
+BEEHIIV_FORM = "bf525f14-b4f0-4bf9-bf93-083316deb15d"
 
 LOGO = (
     '<svg class="orb" viewBox="40 60 580 600" aria-hidden="true"><g fill="none" stroke="#ff8c00">'
@@ -230,11 +232,14 @@ def book_box():
 
 
 def subscribe_section():
-    return """<section class="band" id="subscribe"><div class="in glass subbox">
+    intro = """<section class="band" id="subscribe"><div class="in glass subbox">
   <div><h2>Join RIA Collective</h2><p style="margin:12px 0 0">New owner stories and the conversations behind them, straight to your inbox.</p></div>
-  <div>
-  <div id="beehiivSlot" hidden></div>
-  <form id="subForm" novalidate>
+  <div>"""
+    if BEEHIIV_FORM:
+        form = (f'<script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" '
+                f'data-beehiiv-form="{BEEHIIV_FORM}"></script>')
+    else:
+        form = """<form id="subForm" novalidate>
     <div class="row">
       <div><label for="subName">Your name</label><input id="subName" autocomplete="name" required></div>
       <div><label for="subEmail">Email address</label><input id="subEmail" type="email" placeholder="you@yourhotel.com" autocomplete="email" required></div>
@@ -242,9 +247,8 @@ def subscribe_section():
     <div class="hp" aria-hidden="true"><label>Leave this empty<input tabindex="-1" autocomplete="off"></label></div>
     <div style="margin-top:16px"><button class="pill" type="submit">Join free</button></div>
     <div class="ok" role="status" id="subOk"></div><div class="err" role="alert"></div>
-  </form>
-  </div>
-</div></section>"""
+  </form>"""
+    return intro + "\n  " + form + "\n  </div>\n</div></section>"
 
 
 def chips():
