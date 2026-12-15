@@ -101,7 +101,7 @@ blockquote{margin:26px 0;padding:18px 22px;border-radius:18px;font-size:23px;lin
 [hidden]{display:none!important}
 @media(max-width:900px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.subbox,.mast,.feat,.split,.cta .in{grid-template-columns:minmax(0,1fr)}.feat .art{min-height:220px}nav{border-radius:24px}}
-@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}form .row{grid-template-columns:minmax(0,1fr)}nav .links a.hide{display:none}}
+@media(max-width:600px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}form .row{grid-template-columns:minmax(0,1fr)}}
 /* multi-page additions */
 nav .links a[aria-current=page]{background:var(--line);font-weight:700}
 a.col{text-decoration:none}

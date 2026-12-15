@@ -155,7 +155,7 @@ def page(r, title, desc, body, current=""):
         cur = ' aria-current="page"' if key == current else ""
         c = f' class="{cls}"' if cls else ""
         return f'<a href="{r}{href}"{c}{cur}>{label}</a>'
-    nav = (link("articles/", "Articles", "articles", "hide") + link("columns/", "Columns", "columns", "hide")
+    nav = (link("articles/", "Columns", "columns")
            + link("apply.html", "Get featured", "apply") + f'<a class="pill" href="{r}index.html#subscribe">Subscribe</a>')
     full_title = "RIA Collective" if title == "RIA Collective" else f"{title} · RIA Collective"
     return f"""<!DOCTYPE html>
@@ -192,7 +192,7 @@ def page(r, title, desc, body, current=""):
 
 <footer class="band"><div class="in glass">
   <span><b>RIA Collective</b> · Stories from America's independent hotels</span>
-  <span><a href="{r}articles/">Articles</a> · <a href="{r}columns/">Columns</a> · <a href="{r}apply.html">Get featured</a> · <a href="{r}refer.html">Recommend an owner</a></span>
+  <span><a href="{r}articles/">Columns</a> · <a href="{r}apply.html">Get featured</a> · <a href="{r}refer.html">Recommend an owner</a> · <a href="{r}privacy.html">Privacy policy</a></span>
   <span>Published by <a href="{ERINA}">Erina Infrastructure</a> · © 2026</span>
 </div></footer>
 </div>
@@ -290,14 +290,14 @@ def home():
 </div></section>
 
 <section class="band" id="columns"><div class="in">
-  <div class="head"><h2>Columns</h2><a class="pill ghost" href="columns/">All columns</a></div>
+  <div class="head"><h2>Columns</h2><a class="pill ghost" href="articles/">All columns</a></div>
   <div class="cols">{col_tiles(r)}</div>
 </div></section>
 
 {subscribe_section()}
 
 <section class="band" id="stories"><div class="in">
-  <div class="head"><h2>Latest stories</h2><a class="pill ghost" href="articles/">All articles</a></div>
+  <div class="head"><h2>Latest stories</h2><a class="pill ghost" href="articles/">All stories</a></div>
   <div class="grid">{"".join(card(r, s, i) for i, s in enumerate(latest))}</div>
   {book_box()}
 </div></section>
@@ -338,7 +338,7 @@ def article(s):
     meta = ("Cover story · " if s["cover"] else "") + f'{s["m"]} read · Sample article for layout'
     body = f"""<main>
   <div class="band"><article class="glass">
-    <a class="back" href="{r}articles/">← All articles</a><br>
+    <a class="back" href="{r}articles/">← All columns</a><br>
     <a class="kick" style="text-decoration:none" href="{r}columns/{col["k"]}.html">{escape(col["n"])}</a>
     <h1>{escape(s["t"])}</h1>
     <p class="dek">{escape(s["dek"])}</p>
@@ -349,7 +349,7 @@ def article(s):
     <div class="grid">{"".join(card(r, x, i) for i, x in enumerate(related[:2]))}</div>
   </div></div>
 </main>"""
-    return page(r, s["t"], s["dek"], body, "articles")
+    return page(r, s["t"], s["dek"], body, "columns")
 
 
 def articles_index():
@@ -359,32 +359,26 @@ def articles_index():
 <section class="band hero"><div class="in">
   <div class="glass page-head">
     <span class="kick">Every story</span>
-    <h1>Articles</h1>
-    <p>Owner interviews, numbers and the conversations behind them. Browse everything, or jump to a column.</p>
+    <h1>Columns</h1>
+    <p>Owner interviews, numbers and the conversations behind them. Each column follows one part of running an independent property. Browse every story, or pick a column.</p>
     <div class="colnav">{links}</div>
   </div>
+  <div class="cols" style="margin-bottom:22px">{col_tiles(r)}</div>
   <div class="grid">{"".join(card(r, s, i) for i, s in enumerate(STORIES))}</div>
   {book_box()}
 </div></section>
 {subscribe_section()}
 </main>"""
-    return page(r, "Articles", "Every RIA Collective story for independent hotel owners.", body, "articles")
+    return page(r, "Columns", "Every RIA Collective story and column for independent hotel owners.", body, "columns")
 
 
 def columns_index():
-    r = "../"
-    body = f"""<main>
-<section class="band hero"><div class="in">
-  <div class="glass page-head">
-    <span class="kick">Five columns</span>
-    <h1>Columns</h1>
-    <p>Each column follows one part of running an independent property. Pick one to see its stories.</p>
-  </div>
-  <div class="cols">{col_tiles(r)}</div>
-</div></section>
-{subscribe_section()}
-</main>"""
-    return page(r, "Columns", "The five RIA Collective columns for independent hotel owners.", body, "columns")
+    """The old Columns hub now lives on the merged page at articles/."""
+    return """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Columns · RIA Collective</title>
+<meta http-equiv="refresh" content="0; url=../articles/"><link rel="canonical" href="../articles/">
+</head><body><p><a href="../articles/">Go to Columns</a></p></body></html>
+"""
 
 
 def column_page(c):
@@ -502,13 +496,35 @@ def refer_page():
     return page(r, "Recommend an owner", "Recommend an independent hotel owner to be featured in RIA Collective.", body, "refer")
 
 
+def privacy_page():
+    r = ""
+    body = f"""<main>
+  <div class="band"><article class="glass">
+    <span class="kick">Last updated December 2026</span>
+    <h1>Privacy policy</h1>
+    <p class="dek">RIA Collective is published by Erina Infrastructure. This page explains what we collect on this site and what we do with it.</p>
+    <h2>What we collect</h2>
+    <p><b>Newsletter signups.</b> When you join the newsletter we collect your name and email address. Our newsletter is sent through beehiiv, which stores your details so we can email you new issues.</p>
+    <p><b>Applications and recommendations.</b> When you apply to be featured or recommend an owner, we collect what you type into the form: names, property details, phone numbers, email addresses, location, Instagram handle and anything you write to us. These are stored in a private Google Sheet that only our team can see.</p>
+    <p><b>Basic technical data.</b> Like most websites, our hosting provider (GitHub Pages), our font provider (Google Fonts) and beehiiv may log standard technical information such as your IP address and browser type when the page loads.</p>
+    <h2>How we use it</h2>
+    <p>We use your information to send the newsletter you asked for, to contact you about being featured, and to reach out to owners who were recommended to us. If you applied or were recommended, we may also tell you about Erina Infrastructure's services. We do not sell or rent your information to anyone.</p>
+    <h2>Your choices</h2>
+    <p>Every newsletter email has an unsubscribe link. To see, correct or delete the information we hold about you, reply to any RIA Collective email and we will take care of it.</p>
+    <h2>Changes</h2>
+    <p>If we change this policy we will update this page and the date at the top.</p>
+  </article></div>
+</main>"""
+    return page(r, "Privacy policy", "How RIA Collective collects and uses your information.", body)
+
+
 def not_found():
     # 404 is served at any depth, so it uses absolute links to the project site root.
     r = "/-ria-collective/"
     body = f"""<main><section class="band hero"><div class="in">
   <div class="glass page-head"><span class="kick">404</span><h1>Page not found</h1>
   <p>That page has moved or never existed.</p>
-  <div class="colnav"><a class="pill" href="{r}index.html">Go to the homepage</a><a class="pill ghost" href="{r}articles/">Browse articles</a></div></div>
+  <div class="colnav"><a class="pill" href="{r}index.html">Go to the homepage</a><a class="pill ghost" href="{r}articles/">Browse columns</a></div></div>
 </div></section></main>"""
     return page(r, "Page not found", "Page not found.", body)
 
@@ -525,6 +541,7 @@ if __name__ == "__main__":
     write("apply.html", apply_page())
     write("refer.html", refer_page())
     write("404.html", not_found())
+    write("privacy.html", privacy_page())
     write("articles/index.html", articles_index())
     write("columns/index.html", columns_index())
     for s in STORIES:
