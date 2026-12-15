@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 SITE = "https://riacollective.github.io/-ria-collective/"
 # Every "Book a free call" goes to the Ria Collective Structured booking page (book.html) on this site.
-BOOK = SITE + "book.html#book"
+BOOK = SITE + "book.html"
 CALENDLY_URL = "https://calendly.com/marimail243az/discovery-call"
 STRUCTURED = SITE + "book.html"
 # beehiiv inline subscribe form id (Subscribers > Subscribe forms > embed code). Empty = use the sheet form.
@@ -168,12 +168,12 @@ def gem(g, size=None):
     return f'<span class="gem" style="{st}"></span>'
 
 
-CTA_BAND = """<section class="band cta" id="talk"><div class="in">
+CTA_BAND = f"""<section class="band cta" id="talk"><div class="in">
   <div>
     <h2>Published by Ria Collective Structured</h2>
     <p>RIA Collective is run by Ria Collective Structured. We build the custom intelligence behind independent hotels and lodges, shaped around each property's story, guests and daily operations. If a story here sounds like your week, the first call is free.</p>
   </div>
-  <a class="pill" href=""""+BOOK+"""">Book a free call</a>
+  <a class="pill" href="{BOOK}">Book a free call</a>
 </div></section>"""
 
 
@@ -612,7 +612,7 @@ def book_page():
   <div><span class="kick">Before the call</span><h2>Come ready with</h2><ul class="bchecks">{bring}</ul></div>
 </div></section>
 
-<section class="band" id="book"><div class="in glass panel">
+<section class="band" id="book"><div class="in glass panel bookpanel">
   <span class="kick">Book</span>
   <h2>Pick a time</h2>
   <p class="note" style="margin:8px 0 16px">Times show in your own time zone.</p>
