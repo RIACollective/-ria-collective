@@ -181,6 +181,8 @@ article a{color:var(--ember)}
 .bchecks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
 .bchecks li{padding-left:30px;position:relative}
 .bchecks li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c4,#ffb800 60%,#e07a00)}
-.cal{min-height:700px;border-radius:18px;overflow:hidden;background:light-dark(#fffaf3,#2e1506)}
+.cal{min-width:300px;height:780px;border-radius:18px;background:light-dark(#fffaf3,#2e1506)}
+.cal iframe{width:100%!important;height:100%!important;border:0}
+@media(max-width:700px){.cal{height:1150px}.bookpanel{padding:20px 6px}.bookpanel>.kick,.bookpanel>h2,.bookpanel>.note{margin-left:14px!important}}
 .page-head a:not(.pill):not(.kick),.panel a:not(.pill){color:var(--ember)}
 @media(max-width:900px){.bsteps{grid-template-columns:minmax(0,1fr)}}
