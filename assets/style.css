@@ -148,3 +148,14 @@ article a{color:var(--ember)}
 .tbl tr:last-child td{font-weight:700}
 .tbl td:last-child{border-bottom:0}
 }
+/* locked "coming soon" items */
+.lockic{width:1em;height:1em;flex:none}
+.soon{display:inline-flex;align-items:center;gap:6px;font:700 13px/1 Mukta,sans-serif;color:#fff;padding:7px 12px;border-radius:999px;background:linear-gradient(#ffb347,#f25c00);border:1px solid #d84a00;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 14px -8px rgba(200,60,0,.8)}
+.lockover{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,250,243,.28);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.card.locked .ph>i{filter:saturate(.7)}
+.col.locked .soon{margin-top:auto}
+.chip .lockic{margin-right:6px;vertical-align:-2px;color:var(--ember)}
+.soonbig{display:inline-flex;align-items:center;gap:10px;font-size:22px!important;font-weight:800;color:var(--ember);margin:4px 0 14px!important}
+.soonpage .gem{margin-bottom:6px}
+@media(max-width:600px){nav .links{margin-left:0;width:100%;justify-content:space-between;gap:2px;flex-wrap:nowrap}nav .links a{padding:8px 6px;font-size:15px;white-space:nowrap}nav .links a.pill{min-height:40px;padding:0 14px}}
+@media(max-width:350px){nav .links a{font-size:14px;padding:8px 4px}nav .links a.pill{padding:0 10px}}
